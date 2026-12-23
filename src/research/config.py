@@ -57,10 +57,12 @@ def _env_int(name: str, default: int) -> int:
 
 
 # Longest answer, in tokens. Also limits what OpenRouter holds back per request.
-ANSWER_MAX_TOKENS = _env_int("ANSWER_MAX_TOKENS", 600)
+ANSWER_MAX_TOKENS = _env_int("ANSWER_MAX_TOKENS", 2000)
 # Most tokens (input plus output) one process may spend on answers. 0 turns the cap off.
 SESSION_TOKEN_BUDGET = _env_int("SESSION_TOKEN_BUDGET", 200_000)
 
 # Pages with fewer characters than this after extraction are skipped.
 # Chosen arbitrarily for now, record any change in PROCESS_LOG.md.
 MIN_PAGE_CHARS = 20
+# Keep text read inside pictures in the page text, so it can be searched and cited.
+KEEP_PICTURE_TEXT = True

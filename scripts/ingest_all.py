@@ -115,7 +115,7 @@ async def main(
         print(f"\n>>> {path.name}")
         try:
             stats = await ingest_one(path, mode)
-        except store.DailyLimitReached as error:
+        except store.BudgetExhausted as error:
             print("\nProvider daily limit reached. Progress is saved, rerun later to resume.")
             print(error)
             stopped_by_limit = True
